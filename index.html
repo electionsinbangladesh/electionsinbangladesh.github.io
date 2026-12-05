@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elections in Bangladesh — Parliamentary results 1991–2026</title>
+<meta name="description" content="Interactive constituency map, party analysis and candidate records for Bangladesh's 1991, 1996, 2001, 2008 and 2026 parliamentary elections.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="#home">
+      <img class="brand-mark" src="logo.svg" alt="" width="40" height="40">
+      <span class="wordmark"><small>Elections in</small><b>Bangladesh</b></span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#map" data-nav="map">Jatiya Sangsad</a>
+      <a href="#parties" data-nav="parties">Parties</a>
+      <a href="#candidates" data-nav="candidates">Candidates</a>
+      <a href="#y2026" data-nav="y2026" class="nav-new">2026</a>
+      <a href="#about" data-nav="about">About</a>
+      <a href="#author" data-nav="author">Author</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section class="page" id="page-home" data-page="home">
+    <div class="hero">
+      <div class="wrap hero-row">
+        <div class="hero-text">
+          <p class="eyebrow"><span class="dot"></span>Data · Maps · Analysis</p>
+          <h1>How <span class="grad">Bangladesh</span> votes, seat by seat.</h1>
+          <p class="hero-lede">Every candidate, every constituency and every result from the Jatiya Sangsad elections of 1991, 1996, 2001, 2008 and 2026, rebuilt from the Election Commission's official reports and, for 2026, published results.</p>
+          <div class="hero-cta">
+            <a class="btn primary" href="#map">Browse Jatiya Sangsad Elections →</a>
+            <a class="btn ghost" href="#candidates">Find a candidate</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <a class="hero-map" href="#map/2026" aria-label="Open the 2026 constituency map"><svg id="hero-map" role="img" aria-label="Bangladesh's 300 constituencies coloured by the winner"></svg></a>
+          <div class="float-card fc-1" id="hero-chip-1"></div>
+          <div class="float-card fc-2" id="hero-chip-2"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="band-stats">
+      <div class="wrap stats-row" id="home-stats"></div>
+    </div>
+
+    <div class="wrap">
+      <a class="announce" href="#y2026"><span class="new-tag">New</span><span><b>2026 is in.</b> Winners and leading candidates for all 300 seats, every candidate's affidavit details, and who among them stood before.</span><span class="go">Explore →</span></a>
+    </div>
+
+    <div class="wrap section">
+      <div class="sec-head">
+        <div><p class="kicker">Browse Jatiya Sangsad Elections</p><h2 class="sec-title">Five elections, five parliaments</h2></div>
+        <p class="sec-sub">Each arc is a parliament of 300 seats, coloured by the party that won them. Pick an election to open it on the map.</p>
+      </div>
+      <div class="timeline" id="election-cards"></div>
+    </div>
+
+    <div class="wrap section">
+      <div class="sec-head">
+        <div><p class="kicker">Explore</p><h2 class="sec-title">Ways into the data</h2></div>
+      </div>
+      <div class="bento">
+        <a class="tile t-map" href="#map/1996">
+          <div class="tile-text"><span class="tile-tag">Interactive map</span><b>Constituency map</b><span>Click any of the 300 seats for every candidate and result, and see how each seat was redrawn in 2008.</span><span class="tile-go">Open the map →</span></div>
+          <svg id="bento-map" aria-hidden="true"></svg>
+        </a>
+        <a class="tile t-party" href="#parties">
+          <span class="tile-tag">Analysis</span><b>Party analysis</b><span>Seats, vote share and where seats changed hands.</span><span class="spark-key"><i class="sw" style="background:#1b7f3b"></i>Awami League <i class="sw" style="background:#1f4e9c;margin-left:10px"></i>BNP · seats won, 1991–2026</span>
+          <svg id="bento-spark" aria-hidden="true"></svg>
+        </a>
+        <div class="tile t-cand">
+          <span class="tile-tag">Search</span><b>Candidates</b><span>Over 8,700 people, linked across elections.</span>
+          <form class="tile-search" id="home-search"><input id="home-q" type="search" placeholder="Search a name, e.g. Saifur Rahman" autocomplete="off"><button type="submit" aria-label="Search">→</button></form>
+        </div>
+        <a class="tile t-about" href="#about"><span class="tile-tag">Method</span><b>How the data was built</b><span>Sources, checks and how candidates are linked.</span></a>
+        <a class="tile t-author" href="#author"><span class="tile-tag">Publisher</span><b>About the author</b><span>Who runs Elections in Bangladesh.</span></a>
+      </div>
+    </div>
+
+    <div class="wrap section">
+      <div class="follow">
+        <div><b>Follow Elections in Bangladesh</b><span>New data, maps and analysis are posted on our Facebook page first.</span></div>
+        <a class="btn light" id="fb-link-home" href="#" target="_blank" rel="noopener">Follow on Facebook</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAP -->
+  <section class="page" id="page-map" data-page="map" hidden>
+    <div class="page-head">
+      <div class="wrap">
+        <p class="kicker">Jatiya Sangsad elections</p>
+        <h1>Who won where, 1991–2026</h1>
+        <p class="lede" id="lede">Loading results…</p>
+      </div>
+    </div>
+    <div class="wrap app">
+      <aside class="app-side">
+        <div class="panel">
+          <div class="ctl"><span class="ctl-label">Election</span>
+            <div class="seg" role="group" aria-label="Election year">
+              <button data-year="1991">1991</button><button data-year="1996">1996</button><button data-year="2001">2001</button><button data-year="2008">2008</button><button data-year="2026" aria-pressed="true">2026</button>
+            </div>
+          </div>
+          <label class="ctl"><span class="ctl-label">Colour seats by</span>
+            <select id="mode">
+              <option value="winner">Winning party</option>
+              <option value="flip">Changed hands since the last election</option>
+              <option value="share">Winner's vote share</option>
+              <option value="margin">Winning margin</option>
+              <option value="party">One party's vote share</option>
+            </select>
+          </label>
+          <label class="ctl" id="party-ctl" hidden><span class="ctl-label">Party</span><select id="party"></select></label>
+          <label class="ctl"><span class="ctl-label">Find a seat or candidate</span>
+            <input id="find" type="search" list="find-list" placeholder="e.g. Sylhet-1" autocomplete="off">
+            <datalist id="find-list"></datalist>
+          </label>
+          <div class="ctl"><span class="ctl-label">Key</span><div class="legend" id="legend"></div></div>
+          <p class="fine" id="map-note"></p>
+        </div>
+      </aside>
+      <div class="app-map">
+        <div class="panel map-card">
+          <h2 class="card-title" id="map-title">Seats by winning party, 2001</h2>
+          <div class="mapbox" id="mapbox"><svg id="map" role="img" aria-label="Map of Bangladesh's 300 parliamentary constituencies"></svg><div class="tip" id="tip" hidden></div></div>
+        </div>
+      </div>
+      <aside class="app-detail">
+        <div class="panel" id="seat-panel"></div>
+        <div class="panel" id="person-panel"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- PARTIES -->
+  <section class="page" id="page-parties" data-page="parties" hidden>
+    <div class="page-head">
+      <div class="wrap">
+        <p class="kicker">Analysis</p>
+        <h1>Party analysis</h1>
+        <p class="lede" id="party-lede"></p>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="bento-2">
+        <div class="panel span-7"><h2 class="card-title">Seats won</h2><p class="fine">Parties that won at least one seat in any of the five elections.</p><div class="chart" id="seats-chart"></div></div>
+        <div class="panel span-5"><h2 class="card-title">Share of the national vote</h2><p class="fine">A party's votes across all seats, as a share of all valid votes cast that year. 2026 is left out because only the leading candidates' votes are published.</p><div class="chart" id="share-chart"></div></div>
+        <div class="panel span-12">
+          <div class="row-head"><h2 class="card-title">Party profile</h2><select id="party2" aria-label="Party"></select></div>
+          <div id="party-profile"></div>
+        </div>
+        <div class="panel span-6"><h2 class="card-title">Where seats went, 1991 → 1996</h2><p class="fine">Rows: party that won the seat in 1991. Columns: party that won it in 1996.</p><div class="scroll" id="flow1"></div></div>
+        <div class="panel span-6"><h2 class="card-title">Where seats went, 1996 → 2001</h2><p class="fine">Rows: party that won the seat in 1996. Columns: party that won it in 2001. Seats were redrawn in 2008, so 2001 → 2008 can't be compared seat by seat.</p><div class="scroll" id="flow2"></div></div>
+        <div class="panel span-12"><h2 class="card-title">Where seats went, 2008 → 2026</h2><p class="fine">Rows: party that won the seat in 2008. Columns: party that won it in 2026. Most constituencies kept their 2008 boundaries, but a few were redrawn in between, so treat this as approximate. The Awami League did not contest in 2026.</p><div class="scroll" id="flow3"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CANDIDATES -->
+  <section class="page" id="page-candidates" data-page="candidates" hidden>
+    <div class="search-hero">
+      <div class="wrap">
+        <p class="kicker">Candidates</p>
+        <h1>Find anyone who stood for parliament</h1>
+        <p class="lede">Every candidate from 1991, 1996, 2001, 2008 and 2026. A person who stood more than once appears once, with their full record.</p>
+        <div class="search-box">
+          <input id="c-q" type="search" placeholder="Type part of a name…" autocomplete="off" aria-label="Name">
+        </div>
+        <div class="filters">
+          <label class="chip-select"><span>Party</span><select id="c-party"><option value="">Any party</option></select></label>
+          <label class="chip-select"><span>Stood in</span>
+            <select id="c-year"><option value="">Any election</option><option value="1991">1991</option><option value="1996">1996</option><option value="2001">2001</option><option value="2008">2008</option><option value="all3">All of 1991–2001</option><option value="2026">2026</option><option value="all4">All four of 1991–2008</option><option value="all5">All five</option></select></label>
+          <label class="chip-select"><span>Show</span>
+            <select id="c-filter"><option value="">Everyone</option><option value="won">Won at least once</option><option value="switch">Changed party</option><option value="multi">Stood in several seats at once</option></select></label>
+        </div>
+      </div>
+    </div>
+    <div class="wrap results-grid">
+      <div class="panel"><p class="fine" id="c-count"></p><div class="scroll"><table class="tbl" id="c-table"></table></div><div class="pager" id="c-pager"></div></div>
+      <aside class="sticky"><div class="panel" id="person-panel-2"></div></aside>
+    </div>
+  </section>
+
+  <!-- 2026 -->
+  <section class="page" id="page-y2026" data-page="y2026" hidden>
+    <div class="page-head head-2026">
+      <div class="wrap">
+        <p class="kicker">13th Jatiya Sangsad · 12 February 2026</p>
+        <h1>2026: who stood, who won</h1>
+        <p class="lede" id="y26-lede">Loading candidates…</p>
+        <p class="src-line">Candidate details: Tabassum, M. M. &amp; Khan, M. A. (2026). <i>Candidate Dataset of 13th Bangladesh National Parliament Election 2026</i> (Version 1) [Data set]. Mendeley Data. <a href="https://doi.org/10.17632/kt6rndj2xs.1" target="_blank" rel="noopener">doi.org/10.17632/kt6rndj2xs.1</a> · CC BY 4.0. Results: The Daily Star, <a href="https://www.thedailystar.net/news/national-election-2026" target="_blank" rel="noopener">National Election 2026 results</a>, which gives votes only for the leading candidates.</p>
+      </div>
+    </div>
+    <div class="wrap app app-26">
+      <aside class="app-side">
+        <div class="panel">
+          <label class="ctl"><span class="ctl-label">Search a name or seat</span><input id="y26-q" type="search" placeholder="e.g. Tarique or Sylhet-1" autocomplete="off"></label>
+          <label class="ctl"><span class="ctl-label">District</span><select id="y26-dist"><option value="">All districts</option></select></label>
+          <label class="ctl"><span class="ctl-label">Party</span><select id="y26-party"><option value="">Any party</option></select></label>
+          <label class="ctl"><span class="ctl-label">Show</span><select id="y26-show"><option value="">Everyone</option><option value="prev">Stood in 1991–2008 too</option><option value="new">First time on our record</option><option value="f">Women</option></select></label>
+          <div class="ctl"><span class="ctl-label">Key</span><p class="fine" style="margin:0"><span class="i-dot">i</span> opens the candidate's affidavit details. <span class="pill prev">Stood before</span> marks people who also stood in 1991–2008; click it for their record.</p></div>
+        </div>
+      </aside>
+      <div class="app-map">
+        <p class="fine" id="y26-count"></p>
+        <div id="y26-list" class="seat-list"></div>
+        <div class="pager" id="y26-pager"></div>
+      </div>
+      <aside class="app-detail">
+        <div class="panel" id="y26-detail"></div>
+      </aside>
+    </div>
+    <dialog id="aff" class="aff"><div id="aff-body"></div><form method="dialog"><button class="aff-x" aria-label="Close">×</button></form></dialog>
+  </section>
+
+  <!-- AUTHOR -->
+  <section class="page" id="page-author" data-page="author" hidden>
+    <div class="author-wrap wrap">
+      <div class="author-card">
+        <div class="author-band"></div>
+        <div class="avatar" aria-hidden="true">SJ</div>
+        <p class="kicker">Founder, Elections in Bangladesh</p>
+        <h1 class="author-name">Syed Ahlan Jadid</h1>
+        <p class="author-bio">Jadid is a graduate student at Waseda University, where his research focuses on electoral violence against minorities in Bangladesh.</p>
+        <ul class="contact" id="contact-list"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="page" id="page-about" data-page="about" hidden>
+    <div class="page-head">
+      <div class="wrap"><p class="kicker">Method</p><h1>About this site</h1></div>
+    </div>
+    <div class="wrap doc">
+      <nav class="toc" aria-label="On this page">
+        <b>On this page</b>
+        <a href="#about" data-to="s-sources">Sources</a>
+        <a href="#about" data-to="s-how">How the data was built</a>
+        <a href="#about" data-to="s-2026">The 2026 election</a>
+        <a href="#about" data-to="s-groups">Party groupings</a>
+        <a href="#about" data-to="s-areas">Constituency areas</a>
+        <a href="#about" data-to="s-by">By-elections</a>
+        <a href="#about" data-to="s-cite">Citing this site</a>
+        <a href="#about" data-to="s-follow">Follow and get in touch</a>
+      </nav>
+      <div class="panel prose">
+        <p><b>Elections in Bangladesh</b> brings together the constituency-level results of Bangladesh's fifth, seventh, eighth, ninth and thirteenth parliamentary elections: 27 February 1991, 12 June 1996, 1 October 2001, 29 December 2008 and 12 February 2026. The first three were held on the same 300 constituencies; the 2008 election used newly redrawn boundaries, so its seats cannot be compared one-to-one with earlier years even where the names match. 2026 is shown on the 2008 boundary map, though some constituencies were redrawn in between.</p>
+        <h2 id="s-sources">Sources</h2>
+        <ul>
+          <li>Bangladesh Election Commission, official report on the 5th Jatiya Sangsad election, 1991 (in Bangla).</li>
+          <li>Bangladesh Election Commission, Statistical Report, 7th Jatiya Sangsad election, 1996: detailed results by constituency.</li>
+          <li>Bangladesh Election Commission, Statistical Report, 8th Jatiya Sangsad election, 2001: detailed official results.</li>
+          <li>Bangladesh Election Commission, Statistical Report, 9th Jatiya Sangsad election, 2008 (in Bangla): results by constituency.</li>
+          <li>2026 candidates: Tabassum, Most. Munira, and Mohammad Azam Khan. 2026. <i>Candidate Dataset of 13th Bangladesh National Parliament Election 2026</i>. Version 1. Mendeley Data. <a href="https://doi.org/10.17632/kt6rndj2xs.1" target="_blank" rel="noopener">https://doi.org/10.17632/kt6rndj2xs.1</a>. Licensed under CC BY 4.0. Compiled from the candidates' nomination affidavits published by the Election Commission.</li>
+          <li>2026 results: The Daily Star, <a href="https://www.thedailystar.net/news/national-election-2026" target="_blank" rel="noopener">National Election 2026</a> results page, as published there (accessed 4 December 2026). It gives the winner of each seat and votes for the leading candidates only, usually the top two.</li>
+          <li>Constituency boundaries: the 1995 delimitation gazette's list of upazilas and unions for each seat, drawn on union and upazila boundary maps (1991–2001). 2008 boundaries: Bangladesh parliament constituency map from 2008, published on ArcGIS Online by M. Kashem (University of Illinois).</li>
+        </ul>
+        <h2 id="s-how">How the data was built</h2>
+        <p>Results were read from the reports and checked against each constituency's printed total of valid votes. 1996 and 2001 match exactly in every seat. For 1991, 252 of 300 seats match exactly; 44 differ by a small number of votes because some digits in the scanned report are hard to read; and in four seats (Natore-4, Sirajganj-1, Sirajganj-2 and Pabna-5) the scan cuts off the vote counts, so only the winner is shown. For 2008, every seat matches its printed total exactly. The seat totals by party match the official results for all four years.</p>
+        <p>The 2008 report is in Bangla only. Candidate names for 2008 are transliterated into English; where a 2008 candidate also stood in an earlier election, the earlier report's English spelling is used for that person.</p>
+        <p>A candidate who stood in more than one election is linked as one person using their name, party and constituency or district. Names are spelled as in each year's report, so the same person may appear with slightly different spellings.</p>
+        <h2 id="s-2026">The 2026 election</h2>
+        <p>2026 results come from The Daily Star, not from the Election Commission, whose results site could not be reached from outside Bangladesh. The paper gives each seat's winner and votes for the leading candidates (in most seats only the top two), so the site shows winners, runners-up and winning margins in votes, but not vote shares. No result is shown for Sherpur-3, where polling was cancelled after a candidate died, or for Chattogram-2 and Chattogram-4, whose results were withheld by court order. By The Daily Star's figures the BNP won 210 seats and Jamaat-e-Islami 67; the Election Commission's announced results gave 209 and 68, so one seat differs between the two sources.</p>
+        <p>Each candidate's affidavit details come from the dataset by Tabassum and Khan (2026): gender, date of birth, education, profession, income, assets and tax, shown as declared and not checked. The dataset has 2,032 entries; 52 of them are not on The Daily Star's result list (most likely withdrawn or rejected nominations), and 24 candidates on the result list have no affidavit in the dataset.</p>
+        <p>A 2026 candidate is linked to someone in the 1991–2008 data when the names match closely and the person stood in the same district, usually for the same party. Links where the party differs need an almost exact name match. Names are spelled differently across sources, so some links may be missed, and doubtful matches were left unlinked.</p>
+        <h2 id="s-groups">Party groupings</h2>
+        <p>To compare across years, factions are grouped: all Jatiya Samajtantrik Dal factions are shown as JSD, both NAP factions as NAP, the Islami Jatiya Oikya Front of 2001 is counted with the Jatiya Party (Ershad), and the Jatiya Party (Naziur–Firoz) of 2001 is shown with the Bangladesh Jatiya Party (BJP) of 2008. In 2001 the BNP-led alliance shared out seats, so BNP fielded 252 candidates.</p>
+        <h2 id="s-areas">Constituency areas and the 2008 redrawing</h2>
+        <p>Click a seat to see what it covers. For 1991–2001 this comes from the 1995 delimitation gazette, which lists the upazilas (thanas) of each seat and, where an upazila is split, the unions on each side. For 2008, the upazilas in each seat and the comparison with the old seats are worked out by overlaying the 2008 boundary map on the earlier one, so percentages are approximate, especially in city seats. By that comparison, about 186 seats kept much the same area in 2008, about 30 were carved out of a single old seat, and about 84 were redrawn from parts of two or more old seats.</p>
+        <h2 id="s-by">By-elections</h2>
+        <p>Only general-election results are included. By-elections held later in each parliament are not.</p>
+        <h2 id="s-cite">Citing this site</h2>
+        <p class="cite">Jadid, Syed Ahlan. <span id="cite-year"></span>. <i>Elections in Bangladesh: Constituency-level results of the 1991, 1996, 2001, 2008 and 2026 parliamentary elections</i>. <span id="cite-url"></span></p>
+        <h2 id="s-follow">Follow and get in touch</h2>
+        <p>Updates and new data are posted on our Facebook page, <a id="fb-link" href="https://www.facebook.com/profile.php?id=61586055096259" target="_blank" rel="noopener">Elections in Bangladesh</a>. Follow it for new maps and analysis, or send a message there with corrections and questions.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-row">
+    <span class="foot-brand"><img src="logo.svg" alt="" width="28" height="28"> Elections in Bangladesh</span>
+    <span>© <span id="yr"></span> Elections in Bangladesh · Published by <a href="#author">Syed Ahlan Jadid</a></span>
+    <a id="fb-link-foot" href="#" target="_blank" rel="noopener">Facebook</a>
+  </div>
+</footer>
+
+<script src="d3.min.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
