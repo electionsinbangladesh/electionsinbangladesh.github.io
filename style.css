@@ -327,12 +327,13 @@ main{min-height:calc(100vh - 160px)}
 .i-btn.off{border-color:var(--line);color:var(--hatch);cursor:default}
 .i-btn.off:hover{background:#fff;color:var(--hatch)}
 .off-ballot{color:var(--red)}
-.timeline{grid-template-columns:repeat(5,minmax(0,1fr))}
-@media (max-width:1250px){.timeline{grid-template-columns:repeat(3,minmax(0,1fr))}.timeline::before{display:none}.tl-dot{display:none}}
+.timeline{grid-template-columns:repeat(4,minmax(0,1fr))}
+.timeline::before{display:none}
+@media (max-width:1250px){.timeline{grid-template-columns:repeat(3,minmax(0,1fr))}.tl-dot{display:none}}
 @media (max-width:820px){.timeline{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.timeline{grid-template-columns:1fr}}
 .tl-year{font-size:32px}
-.seg{grid-template-columns:repeat(5,1fr)}
+.seg{grid-template-columns:repeat(4,1fr)}
 .seg button{font-size:13px}
 .tl-item:nth-child(5) .tl-dot{border-color:var(--navy)}
 .tl-when{flex-direction:column;align-items:flex-start;gap:2px}
@@ -400,3 +401,11 @@ main{min-height:calc(100vh - 160px)}
 }
 input,select{font-size:16px}  /* stops iPhone zooming in when a field is tapped */
 .author-card .avatar{width:140px;height:140px;margin-top:-70px;background-position:center}
+
+/* 2014–2024 additions */
+.tl-item:nth-child(5) .tl-dot{border-color:var(--green)}.tl-item:nth-child(6) .tl-dot{border-color:var(--teal)}.tl-item:nth-child(7) .tl-dot{border-color:var(--gold)}.tl-item:nth-child(8) .tl-dot{border-color:var(--navy)}
+.seg-aff{max-width:360px;margin:6px 0 14px}
+.aff-chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:4px;border:1px solid #f0d78f;background:#fff;border-radius:999px;padding:4px 10px 4px 5px;font:500 13px/1.2 inherit;font-family:inherit;color:var(--ink);cursor:pointer}
+.chip:hover{border-color:var(--teal)}
+.chip .i-btn{width:18px;height:18px;font-size:11px;pointer-events:none}
