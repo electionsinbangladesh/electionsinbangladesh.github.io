@@ -338,3 +338,65 @@ main{min-height:calc(100vh - 160px)}
 .tl-when{flex-direction:column;align-items:flex-start;gap:2px}
 .tl-winner{flex-wrap:wrap}
 .tl-item{padding:18px 16px 16px}
+
+/* ---------- phones & small tablets ---------- */
+.nav .sm{display:none}
+.key-box summary{cursor:pointer;list-style:none}
+.key-box summary::-webkit-details-marker{display:none}
+.key-box summary::after{content:" ▾";color:var(--mute)}
+.key-box:not([open]) summary::after{content:" ▸"}
+.key-box summary{margin-bottom:7px}
+@media (max-width:1200px){.app-26{grid-template-columns:240px minmax(0,1fr)}}
+@media (max-width:760px){
+  .wrap{padding:0 14px}
+  .head-row{min-height:0;padding:10px 14px 8px;gap:8px}
+  .fc-1{display:none}
+  .brand-mark{width:34px;height:34px}
+  .brand b{font-size:19px}
+  .nav{flex-wrap:nowrap;overflow-x:auto;width:100%;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:3px}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{flex:none;padding:7px 12px;font-size:14px;white-space:nowrap}
+  .nav .lg{display:none}.nav .sm{display:inline}
+  .nav-new::after{top:4px;right:4px}
+  .page-head{padding:24px 0 18px;margin-bottom:16px}
+  .page-head h1,.search-hero h1{font-size:30px}
+  .lede{font-size:15px}
+  .app,.app-26{grid-template-columns:1fr!important;gap:14px}
+  .app-detail{display:flex!important;flex-direction:column;gap:14px}
+  .app-side,.app-detail,.sticky{position:static}
+  .panel{padding:16px;border-radius:14px}
+  .map-card{padding:12px 10px 6px}
+  .seg button{padding:9px 0}
+  .tbl{font-size:12.5px}
+  .tbl td,.tbl th{padding-right:6px}
+  #c-table th:nth-child(2),#c-table td:nth-child(2){white-space:normal}
+  .c26 li{padding:9px 12px;gap:8px;flex-wrap:wrap}
+  .c26-main{flex:1 1 60%}
+  .c26-votes{min-width:0}
+  .c26 .pill.prev{margin-left:12px}
+  .seat-head{padding:10px 12px}
+  .facts{grid-template-columns:repeat(3,1fr);gap:6px}
+  .fact b{font-size:20px}
+  .hero-row{padding-top:30px;padding-bottom:40px;gap:20px}
+  .hero h1{font-size:40px}
+  .hero-lede{font-size:16px}
+  .hero-cta .btn{width:100%;justify-content:center}
+  .float-card{padding:8px 10px;min-width:0;font-size:12px}
+  .fc-1{top:4%}.fc-2{bottom:2%}
+  .fc-big{font-size:22px}
+  .section{padding-top:44px}
+  .announce{margin-top:18px}
+  .search-hero{padding:30px 0 26px}
+  .search-box input{min-height:50px;font-size:16px}
+  .chip-select{width:100%;justify-content:space-between}
+  .chip-select select{flex:1;max-width:70%}
+  .prose{padding:20px 18px;font-size:15px}
+  .aff{padding:22px 16px;width:96vw}
+  .aff-name{font-size:21px}
+  .aff-tbl{font-size:12px}
+  .follow{padding:24px 20px}
+  .author-card{padding:0 20px 26px}.author-band{margin:0 -20px}
+  .tip{display:none!important}
+}
+input,select{font-size:16px}  /* stops iPhone zooming in when a field is tapped */
+.author-card .avatar{width:140px;height:140px;margin-top:-70px;background-position:center}
