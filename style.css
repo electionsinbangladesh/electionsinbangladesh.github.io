@@ -409,3 +409,12 @@ input,select{font-size:16px}  /* stops iPhone zooming in when a field is tapped 
 .chip{display:inline-flex;align-items:center;gap:4px;border:1px solid #f0d78f;background:#fff;border-radius:999px;padding:4px 10px 4px 5px;font:500 13px/1.2 inherit;font-family:inherit;color:var(--ink);cursor:pointer}
 .chip:hover{border-color:var(--teal)}
 .chip .i-btn{width:18px;height:18px;font-size:11px;pointer-events:none}
+
+/* democratic backsliding marker (2014, 2018, 2024) */
+.bs-tag{display:inline-block;vertical-align:middle;margin:2px 0;padding:2px 8px;border-radius:999px;background:#fbeae5;color:#9a3412;border:1px solid #f1c3b5;font-size:11px;font-weight:600;line-height:1.4;font-family:inherit;letter-spacing:.02em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+a.bs-tag:hover{background:#f6d5cb}
+.tl-item.bs{background:repeating-linear-gradient(135deg,#fff 0 10px,#fdf6f3 10px 20px)}
+.seg button.bs{position:relative}
+.seg button.bs::after{content:"";position:absolute;top:4px;right:5px;width:6px;height:6px;border-radius:50%;background:#c2410c}
+#s-backsliding .bs-tag{margin-right:6px}
+#s-backsliding{scroll-margin-top:96px}
