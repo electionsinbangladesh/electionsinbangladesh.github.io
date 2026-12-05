@@ -21,6 +21,9 @@ const PARTIAL = y => y >= 2014;   // sources give only winners' / leading candid
 const PREV = y => y === 2008 || y === 1991 ? null : YEARS[YEARS.indexOf(y) - 1];
 const POLL = { 1991:'1991-02-27', 1996:'1996-06-12', 2001:'2001-10-01', 2008:'2008-12-29', 2014:'2014-01-05', 2018:'2018-12-30', 2024:'2024-01-07', 2026:'2026-02-12' };
 const AFF_YEARS = [2026, 2024, 2018, 2014];
+const BACKSLIDE = new Set([2014, 2018, 2024]);
+const BS_TIP = 'Held during a period of democratic backsliding: see About.';
+const bsTag = () => el('a', { class:'bs-tag', href:'#about', title:BS_TIP, onclick:e => { e.stopPropagation(); e.preventDefault(); location.hash = '#about'; setTimeout(() => { const t = document.getElementById('s-backsliding'); if (t) t.scrollIntoView({ behavior:'smooth', block:'start' }); }, 60); } }, 'Democratic backsliding');
 const SRC = y => y === 2026 ? 'The Daily Star' : 'votebd.org (Shujan)';
 const OLD = [1991, 1996, 2001];   // same 300 boundaries (1984/1995 delimitation)
 const era = y => y >= 2008 ? 'b' : 'a';
@@ -91,7 +94,7 @@ function drawMap() {
   $('#map-note').textContent = S.year === 2026
     ? 'Results as published by The Daily Star. It gives votes only for the leading candidates, so vote shares and margins are not shown. Seats are drawn on the 2008 boundary map; a few constituencies were redrawn between 2013 and 2025, so some edges are approximate.'
     : PARTIAL(S.year)
-    ? 'Results from votebd.org (Shujan), which gives the winner of each seat' + (S.year === 2014 ? ' but no vote counts' : ' and the winner\'s votes only') + ', so vote shares and margins are not shown. Seats are drawn on the 2008 boundary map; a few constituencies were redrawn in 2013 and 2023, so some edges are approximate.'
+    ? 'This election was held during a period of democratic backsliding (see About). Results from votebd.org (Shujan), which gives the winner of each seat' + (S.year === 2014 ? ' but no vote counts' : ' and the winner\'s votes only') + ', so vote shares and margins are not shown. Seats are drawn on the 2008 boundary map; a few constituencies were redrawn in 2013 and 2023, so some edges are approximate.'
     : S.year === 2008
     ? (g.grid ? 'The 2008 boundary map is being added. Until then each square is one constituency, in the Election Commission\'s order from north-west (Panchagarh) to south-east (Bandarban).' : 'Seats in 2008 follow the new 2008 delimitation, so they cannot be compared one-to-one with earlier elections.')
     : 'Seat boundaries follow the delimitation used in 1991, 1996 and 2001, rebuilt from union and upazila maps, so edges are approximate.';
@@ -149,7 +152,7 @@ function colorMap() {
     .style('fill', f => fillFor(f.properties.s) || 'url(#hatch)')
     .classed('sel', f => f.properties.s === S.seat)
     .filter(f => f.properties.s === S.seat).raise();
-  $('#map-title').textContent = 'Seats by ' + ({ winner:'winning party', flip:'change since the previous election', share:"winner's vote share", margin:'winning margin', party:pl(S.party) + ' vote share' })[S.mode] + ', ' + S.year;
+  $('#map-title').replaceChildren('Seats by ' + ({ winner:'winning party', flip:'change since the previous election', share:"winner's vote share", margin:'winning margin', party:pl(S.party) + ' vote share' })[S.mode] + ', ' + S.year, ...(BACKSLIDE.has(S.year) ? [' ', bsTag()] : []));
   legend();
 }
 function tipLines(no) {
@@ -464,7 +467,7 @@ function y26SetYear(y) {
   y26Year = y; y26Page = 0; Y26 = { rows:yearRows(y) };
   document.querySelectorAll('[data-ayear]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.ayear === y ? 'true' : 'false'));
   const E = ELECTIONS.find(e => e.year === y);
-  $('#y26-kicker').textContent = E.title + ' · ' + E.date; $('#y26-h1').textContent = y + ': who stood, who won';
+  $('#y26-kicker').replaceChildren(E.title + ' · ' + E.date, ...(BACKSLIDE.has(y) ? [' ', bsTag()] : [])); $('#y26-h1').textContent = y + ': who stood, who won';
   $('#y26-src').textContent = y === 2026 ? SRC_LINE[2026] : SRC_LINE.other;
   const dsel = $('#y26-dist'), dv = dsel.value; dsel.replaceChildren(new Option('All districts', ''), ...Array.from(new Set(Y26.rows.map(r => r.dist))).sort().map(d => new Option(d, d))); dsel.value = dv;
   const keys = Array.from(d3.rollup(Y26.rows, v => v.length, r => r.key)).sort((a, b) => b[1] - a[1]).map(d => d[0]);
@@ -515,7 +518,7 @@ const ELECTIONS = [
   { year:1996, title:'7th Jatiya Sangsad', date:'12 June 1996', note:'Held after the February 1996 election was annulled; first under the constitutional caretaker system.' },
   { year:2001, title:'8th Jatiya Sangsad', date:'1 October 2001', note:'BNP-led four-party alliance won a two-thirds majority.' },
   { year:2008, title:'9th Jatiya Sangsad', date:'29 December 2008', note:'Held after two years of emergency rule, on newly redrawn constituencies; the Awami League-led grand alliance won a landslide.' },
-  { year:2014, title:'10th Jatiya Sangsad', date:'5 January 2014', note:'Boycotted by the BNP-led alliance after the caretaker system was abolished; 153 of the 300 seats were won unopposed. Results from votebd.org.' },
+  { year:2014, title:'10th Jatiya Sangsad', date:'5 January 2014', note:'First election after the Fifteenth Amendment (2011) abolished the caretaker system; boycotted by the BNP-led alliance; 153 of the 300 seats were won unopposed. Results from votebd.org.' },
   { year:2018, title:'11th Jatiya Sangsad', date:'30 December 2018', note:'The BNP took part in an alliance; the Awami League-led alliance won almost every seat amid widespread reports of irregularities. Results from votebd.org.' },
   { year:2024, title:'12th Jatiya Sangsad', date:'7 January 2024', note:'Boycotted by the BNP; many Awami League figures stood as independents. Results from votebd.org.' },
   { year:2026, title:'13th Jatiya Sangsad', date:'12 February 2026', note:'First election after the 2024 uprising, held alongside a referendum; the BNP won a two-thirds majority. Results as published by The Daily Star.' },
@@ -541,10 +544,11 @@ function homePage() {
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('class', 'hemi'); svg.setAttribute('role', 'img');
     svg.setAttribute('aria-label', 'Seats won: ' + won.map(r => pl(r.key) + ' ' + r.seats).join(', '));
     hemicycle(svg, sm);
-    box.append(el('a', { class:'tl-item', href:'#map/' + e.year },
+    box.append(el('a', { class:'tl-item' + (BACKSLIDE.has(e.year) ? ' bs' : ''), href:'#map/' + e.year },
       el('span', { class:'tl-dot' }),
       el('div', { class:'tl-when' }, el('span', { class:'tl-year' }, String(e.year)), el('span', { class:'tl-date' }, e.date)),
       el('b', { class:'tl-title' }, e.title),
+      BACKSLIDE.has(e.year) ? el('div', {}, bsTag()) : null,
       svg,
       el('div', { class:'tl-winner' }, el('i', { class:'sw', style:'background:' + pc(sm[0].key) }), el('b', {}, pl(sm[0].key)), ' ' + sm[0].seats + ' seats'),
       el('div', { class:'tl-parties' }, ...won.slice(1, 4).map(r => el('span', {}, el('i', { class:'sw', style:'background:' + pc(r.key) }), pl(r.key).split(' (')[0] + ' ' + r.seats))),
