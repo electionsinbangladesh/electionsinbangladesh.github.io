@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Elections in Bangladesh — Parliamentary results 1991–2026</title>
 <meta name="description" content="Interactive constituency map, party analysis and candidate records for Bangladesh's 1991, 1996, 2001, 2008, 2014, 2018, 2024 and 2026 parliamentary elections.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Elections in Bangladesh">
+<meta property="og:title" content="Elections in Bangladesh — Who ran, who won, 1991–2026">
+<meta property="og:description" content="Interactive constituency map, party results and candidate records for every Jatiya Sangsad election from 1991 to 2026, with affidavits for 2014–2026.">
+<meta property="og:url" content="https://electionsinbangladesh.github.io/">
+<meta property="og:image" content="https://electionsinbangladesh.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Elections in Bangladesh: map of the 2026 results by constituency, with the years 1991 to 2026">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://electionsinbangladesh.github.io/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap">
@@ -38,7 +49,7 @@
         <div class="hero-text">
           <p class="eyebrow"><span class="dot"></span>Data · Maps · Analysis</p>
           <h1>How <span class="grad">Bangladesh</span> votes, seat by seat.</h1>
-          <p class="hero-lede">Every candidate, every constituency and every result from the eight Jatiya Sangsad elections of 1991–2026, rebuilt from the Election Commission's official reports and, for 2014–2026, published results and candidates' affidavits.</p>
+          <p class="hero-lede">Every candidate, every constituency and every result from all nine Jatiya Sangsad elections of 1991–2026, rebuilt from the Election Commission's official reports and, for 2014–2026, published results and candidates' affidavits.</p>
           <div class="hero-cta">
             <a class="btn primary" href="#map">Browse Jatiya Sangsad Elections →</a>
             <a class="btn ghost" href="#candidates">Find a candidate</a>
@@ -62,7 +73,7 @@
 
     <div class="wrap section">
       <div class="sec-head">
-        <div><p class="kicker">Browse Jatiya Sangsad Elections</p><h2 class="sec-title">Eight elections, eight parliaments</h2></div>
+        <div><p class="kicker">Browse Jatiya Sangsad Elections</p><h2 class="sec-title">Nine elections, nine parliaments</h2></div>
         <p class="sec-sub">Each arc is a parliament of 300 seats, coloured by the party that won them. Pick an election to open it on the map.</p>
       </div>
       <div class="timeline" id="election-cards"></div>
@@ -112,7 +123,7 @@
         <div class="panel">
           <div class="ctl"><span class="ctl-label">Election</span>
             <div class="seg" role="group" aria-label="Election year">
-              <button data-year="1991">1991</button><button data-year="1996">1996</button><button data-year="2001">2001</button><button data-year="2008">2008</button><button data-year="2014" class="bs" title="Democratic backsliding">2014</button><button data-year="2018" class="bs" title="Democratic backsliding">2018</button><button data-year="2024" class="bs" title="Democratic backsliding">2024</button><button data-year="2026" aria-pressed="true">2026</button>
+              <button data-year="1991">1991</button><button data-year="feb1996" title="15 February 1996">Feb ’96</button><button data-year="1996" title="12 June 1996">Jun ’96</button><button data-year="2001">2001</button><button data-year="2008">2008</button><button data-year="2014" class="bs" title="Democratic backsliding">2014</button><button data-year="2018" class="bs" title="Democratic backsliding">2018</button><button data-year="2024" class="bs" title="Democratic backsliding">2024</button><button data-year="2026" aria-pressed="true">2026</button>
             </div>
           </div>
           <label class="ctl"><span class="ctl-label">Colour seats by</span>
@@ -157,7 +168,7 @@
     </div>
     <div class="wrap">
       <div class="bento-2">
-        <div class="panel span-7"><h2 class="card-title">Seats won</h2><p class="fine">Parties that won at least one seat in any of the eight elections.</p><div class="chart" id="seats-chart"></div></div>
+        <div class="panel span-7"><h2 class="card-title">Seats won</h2><p class="fine">Parties that won at least one seat in any of the nine elections.</p><div class="chart" id="seats-chart"></div></div>
         <div class="panel span-5"><h2 class="card-title">Share of the national vote</h2><p class="fine">A party's votes across all seats, as a share of all valid votes cast that year. 2014–2026 are left out because only winners' or leading candidates' votes are published.</p><div class="chart" id="share-chart"></div></div>
         <div class="panel span-12">
           <div class="row-head"><h2 class="card-title">Party profile</h2><select id="party2" aria-label="Party"></select></div>
@@ -175,17 +186,17 @@
     <div class="search-hero">
       <div class="wrap">
         <p class="kicker">Candidates</p>
-        <h1>Find anyone who stood for parliament</h1>
-        <p class="lede">Every candidate from all eight elections, 1991–2026. A person who stood more than once appears once, with their full record.</p>
+        <h1>Find anyone who ran for parliament</h1>
+        <p class="lede">Every candidate from all nine elections, 1991–2026 (winners only for February 1996). A person who ran more than once appears once, with their full record.</p>
         <div class="search-box">
           <input id="c-q" type="search" placeholder="Type part of a name…" autocomplete="off" aria-label="Name">
         </div>
         <div class="filters">
           <label class="chip-select"><span>Party</span><select id="c-party"><option value="">Any party</option></select></label>
-          <label class="chip-select"><span>Stood in</span>
-            <select id="c-year"><option value="">Any election</option><option value="1991">1991</option><option value="1996">1996</option><option value="2001">2001</option><option value="2008">2008</option><option value="2014">2014</option><option value="2018">2018</option><option value="2024">2024</option><option value="2026">2026</option><option value="all3">All of 1991–2001</option><option value="all4">All four of 1991–2008</option><option value="six">Six or more elections</option></select></label>
+          <label class="chip-select"><span>Ran in</span>
+            <select id="c-year"><option value="">Any election</option><option value="1991">1991</option><option value="feb1996">February 1996</option><option value="1996">June 1996</option><option value="2001">2001</option><option value="2008">2008</option><option value="2014">2014</option><option value="2018">2018</option><option value="2024">2024</option><option value="2026">2026</option><option value="all3">1991, June 1996 and 2001</option><option value="all4">1991, June 1996, 2001 and 2008</option><option value="six">Six or more elections</option></select></label>
           <label class="chip-select"><span>Show</span>
-            <select id="c-filter"><option value="">Everyone</option><option value="won">Won at least once</option><option value="switch">Changed party</option><option value="multi">Stood in several seats at once</option></select></label>
+            <select id="c-filter"><option value="">Everyone</option><option value="won">Won at least once</option><option value="switch">Changed party</option><option value="multi">Ran in several seats at once</option></select></label>
         </div>
       </div>
     </div>
@@ -200,7 +211,7 @@
     <div class="page-head head-2026">
       <div class="wrap">
         <p class="kicker" id="y26-kicker">13th Jatiya Sangsad · 12 February 2026</p>
-        <h1 id="y26-h1">2026: who stood, who won</h1>
+        <h1 id="y26-h1">2026: who ran, who won</h1>
         <div class="seg seg-aff" role="group" aria-label="Election"><button data-ayear="2014" class="bs" title="Democratic backsliding">2014</button><button data-ayear="2018" class="bs" title="Democratic backsliding">2018</button><button data-ayear="2024" class="bs" title="Democratic backsliding">2024</button><button data-ayear="2026" aria-pressed="true">2026</button></div>
         <p class="lede" id="y26-lede">Loading candidates…</p>
         <p class="src-line" id="y26-src"></p>
@@ -212,8 +223,8 @@
           <label class="ctl"><span class="ctl-label">Search a name or seat</span><input id="y26-q" type="search" placeholder="e.g. Tarique or Sylhet-1" autocomplete="off"></label>
           <label class="ctl"><span class="ctl-label">District</span><select id="y26-dist"><option value="">All districts</option></select></label>
           <label class="ctl"><span class="ctl-label">Party</span><select id="y26-party"><option value="">Any party</option></select></label>
-          <label class="ctl"><span class="ctl-label">Show</span><select id="y26-show"><option value="">Everyone</option><option value="prev">Stood in another election too</option><option value="new">Only this election on our record</option><option value="f">Women</option></select></label>
-          <div class="ctl"><span class="ctl-label">Key</span><p class="fine" style="margin:0"><span class="i-dot">i</span> opens the candidate's affidavit details. <span class="pill prev">Also …</span> marks people who stood in other elections between 1991 and 2026; click it for their full record.</p></div>
+          <label class="ctl"><span class="ctl-label">Show</span><select id="y26-show"><option value="">Everyone</option><option value="prev">Ran in another election too</option><option value="new">Only this election on our record</option><option value="f">Women</option></select></label>
+          <div class="ctl"><span class="ctl-label">Key</span><p class="fine" style="margin:0"><span class="i-dot">i</span> opens the candidate's affidavit details. <span class="pill prev">Also …</span> marks people who ran in other elections between 1991 and 2026; click it for their full record.</p></div>
         </div>
       </aside>
       <div class="app-map">
@@ -252,6 +263,7 @@
         <b>On this page</b>
         <a href="#about" data-to="s-sources">Sources</a>
         <a href="#about" data-to="s-how">How the data was built</a>
+        <a href="#about" data-to="s-feb96">The February 1996 election</a>
         <a href="#about" data-to="s-2014">2014, 2018 and 2024</a>
         <a href="#about" data-to="s-2026">The 2026 election</a>
         <a href="#about" data-to="s-groups">Party groupings</a>
@@ -261,13 +273,14 @@
         <a href="#about" data-to="s-follow">Follow and get in touch</a>
       </nav>
       <div class="panel prose">
-        <p><b>Elections in Bangladesh</b> brings together the constituency-level results of Bangladesh's fifth and seventh to thirteenth parliamentary elections: 27 February 1991, 12 June 1996, 1 October 2001, 29 December 2008, 5 January 2014, 30 December 2018, 7 January 2024 and 12 February 2026. The first three were held on the same 300 constituencies; the 2008 election used newly redrawn boundaries, so its seats cannot be compared one-to-one with earlier years even where the names match. 2014–2026 are shown on the 2008 boundary map, though some constituencies were redrawn in 2013 and 2023.</p>
+        <p><b>Elections in Bangladesh</b> brings together the constituency-level results of Bangladesh's fifth to thirteenth parliamentary elections: 27 February 1991, 15 February 1996, 12 June 1996, 1 October 2001, 29 December 2008, 5 January 2014, 30 December 2018, 7 January 2024 and 12 February 2026. The first four were held on the same 300 constituencies; the 2008 election used newly redrawn boundaries, so its seats cannot be compared one-to-one with earlier years even where the names match. 2014–2026 are shown on the 2008 boundary map, though some constituencies were redrawn in 2013 and 2023.</p>
         <h2 id="s-sources">Sources</h2>
         <ul>
           <li>Bangladesh Election Commission, official report on the 5th Jatiya Sangsad election, 1991 (in Bangla).</li>
           <li>Bangladesh Election Commission, Statistical Report, 7th Jatiya Sangsad election, 1996: detailed results by constituency.</li>
           <li>Bangladesh Election Commission, Statistical Report, 8th Jatiya Sangsad election, 2001: detailed official results.</li>
           <li>Bangladesh Election Commission, Statistical Report, 9th Jatiya Sangsad election, 2008 (in Bangla): results by constituency.</li>
+          <li>February 1996 winners: Bangladesh Parliament, List of 6th Parliament Members, as reproduced on Wikipedia's list of members of the 6th Jatiya Sangsad (accessed December 2026). No candidate list or vote counts for this election have been published.</li>
           <li>2014, 2018 and 2024 candidates, affidavits and winners: Shujan (Citizens for Good Governance), <a href="https://www.votebd.org/" target="_blank" rel="noopener">votebd.org</a>, compiled from the Election Commission's nomination papers and results (accessed December 2026). It gives the winner's votes only for 2018 and 2024 and no vote counts for 2014.</li>
           <li>2026 candidates: Tabassum, Most. Munira, and Mohammad Azam Khan. 2026. <i>Candidate Dataset of 13th Bangladesh National Parliament Election 2026</i>. Version 1. Mendeley Data. <a href="https://doi.org/10.17632/kt6rndj2xs.1" target="_blank" rel="noopener">https://doi.org/10.17632/kt6rndj2xs.1</a>. Licensed under CC BY 4.0. Compiled from the candidates' nomination affidavits published by the Election Commission.</li>
           <li>2026 results: The Daily Star, <a href="https://www.thedailystar.net/news/national-election-2026" target="_blank" rel="noopener">National Election 2026</a> results page, as published there (accessed 4 December 2026). It gives the winner of each seat and votes for the leading candidates only, usually the top two.</li>
@@ -275,12 +288,15 @@
         </ul>
         <h2 id="s-how">How the data was built</h2>
         <p>Results were read from the reports and checked against each constituency's printed total of valid votes. 1996 and 2001 match exactly in every seat. For 1991, 252 of 300 seats match exactly; 44 differ by a small number of votes because some digits in the scanned report are hard to read; and in four seats (Natore-4, Sirajganj-1, Sirajganj-2 and Pabna-5) the scan cuts off the vote counts, so only the winner is shown. For 2008, every seat matches its printed total exactly. The seat totals by party match the official results for all four years.</p>
-        <p>The 2008 report is in Bangla only. Candidate names for 2008 are transliterated into English; where a 2008 candidate also stood in an earlier election, the earlier report's English spelling is used for that person.</p>
-        <p>A candidate who stood in more than one election is linked as one person using their name, party and constituency or district. For 2014–2024 the father's or husband's name in the affidavit is also used. Initials are matched to full names, so G. M. Nazrul Islam and Gazi Nazrul Islam of Satkhira, or A. K. M. Fazlul Haque and Abul Kalam Mohammad Fazlul Haque, count as one person when the seat area and party agree. Links where the party differs need an almost exact name match. Names are spelled as in each year's source, so the same person may appear with several spellings; some links may still be missed, and doubtful matches were left unlinked.</p>
+        <p>The 2008 report is in Bangla only. Candidate names for 2008 are transliterated into English; where a 2008 candidate also ran in an earlier election, the earlier report's English spelling is used for that person.</p>
+        <p>A candidate who ran in more than one election is linked as one person using their name, party and constituency or district. For 2014–2024 the father's or husband's name in the affidavit is also used. Initials are matched to full names, so G. M. Nazrul Islam and Gazi Nazrul Islam of Satkhira, or A. K. M. Fazlul Haque and Abul Kalam Mohammad Fazlul Haque, count as one person when the seat area and party agree. Links where the party differs need an almost exact name match. Names are spelled as in each year's source, so the same person may appear with several spellings; some links may still be missed, and doubtful matches were left unlinked.</p>
+        <h2 id="s-feb96">The February 1996 election</h2>
+        <p>The 6th parliamentary election of 15 February 1996 was held under the BNP government and boycotted by the Awami League, the Jatiya Party, Jamaat-e-Islami and the other main opposition parties, which were demanding a neutral caretaker government. Turnout was very low. The BNP won every seat that was filled except two that went to independents, and 18 seats were left vacant. The parliament met for less than two weeks: it passed the Thirteenth Amendment, which created the caretaker system, and was dissolved, and the June 1996 election followed.</p>
+        <p>No candidate list or vote counts for this election appear to have been published, so the site shows only who won each seat, from the Parliament's list of members of the 6th Sangsad. Winners are linked to the same people in other elections where the name and seat match. Names are spelled as in that list, which differs from the Election Commission's spellings in other years. On the site, 1996 means the June election and February 1996 is shown separately.</p>
         <h2 id="s-2014">2014, 2018 and 2024: elections under democratic backsliding</h2>
         <p id="s-backsliding"><span class="bs-tag">Democratic backsliding</span> This site marks the 2014, 2018 and 2024 elections as held during a period of democratic backsliding in Bangladesh. In June 2011 the Fifteenth Amendment to the Constitution abolished the non-party caretaker government that had overseen the 1996, 2001 and 2008 elections, so these three were held under the sitting government. The 2014 and 2024 elections were boycotted by the main opposition party, the BNP, and in 2014 more than half the seats were won unopposed; the 2018 election was marked by widespread reports of irregularities and repression of the opposition. Results for these years are shown as officially declared, and should be read with this in mind.</p>
-        <p>Candidates, winners and affidavit details for these three elections come from votebd.org, run by Shujan (Citizens for Good Governance). It lists the candidates whose nominations were valid, each seat's winner and, for 2018 and 2024, the winner's votes; it gives no vote counts for 2014, when 153 seats were won unopposed. So for these years the site shows who stood and who won, but not vote shares or margins. Affidavit details (education, profession, income, movable and immovable assets of the candidate, spouse and dependents, liabilities, and pending and past criminal cases) are shown as declared and not checked. Tax-return figures are not given on votebd.org for these years.</p>
-        <p>The BNP-led alliance boycotted the 2014 election, and the BNP boycotted 2024. In 2024 many Awami League figures stood as independents, so the independents' 62 seats are mostly held by Awami League members.</p>
+        <p>Candidates, winners and affidavit details for these three elections come from votebd.org, run by Shujan (Citizens for Good Governance). It lists the candidates whose nominations were valid, each seat's winner and, for 2018 and 2024, the winner's votes; it gives no vote counts for 2014, when 153 seats were won unopposed. So for these years the site shows who ran and who won, but not vote shares or margins. Affidavit details (education, profession, income, movable and immovable assets of the candidate, spouse and dependents, liabilities, and pending and past criminal cases) are shown as declared and not checked. Tax-return figures are not given on votebd.org for these years.</p>
+        <p>The BNP-led alliance boycotted the 2014 election, and the BNP boycotted 2024. In 2024 many Awami League figures ran as independents, so the independents' 62 seats are mostly held by Awami League members.</p>
         <h2 id="s-2026">The 2026 election</h2>
         <p>2026 results come from The Daily Star, not from the Election Commission, whose results site could not be reached from outside Bangladesh. The paper gives each seat's winner and votes for the leading candidates (in most seats only the top two), so the site shows winners, runners-up and winning margins in votes, but not vote shares. No result is shown for Sherpur-3, where polling was cancelled after a candidate died, or for Chattogram-2 and Chattogram-4, whose results were withheld by court order. By The Daily Star's figures the BNP won 210 seats and Jamaat-e-Islami 67; the Election Commission's announced results gave 209 and 68, so one seat differs between the two sources.</p>
         <p>Each candidate's affidavit details come from the dataset by Tabassum and Khan (2026): gender, date of birth, education, profession, income, assets and tax, shown as declared and not checked. The dataset has 2,032 entries; those not on The Daily Star's result list (most likely withdrawn or rejected nominations) are left out, and a few candidates on the result list have no affidavit in the dataset.</p>
@@ -307,7 +323,7 @@
     <a id="fb-link-foot" href="#" target="_blank" rel="noopener">Facebook</a>
   </div>
 </footer>
-<script data-goatcounter="https://electionsinbangladesh.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
 <script src="d3.min.js"></script>
 <script src="data.js"></script>
 <script src="app.js"></script>

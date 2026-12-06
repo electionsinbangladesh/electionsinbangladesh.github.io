@@ -14,18 +14,23 @@ const CONTACTS = [
 ];
 // -------------------------------------------------------------------------
 
-const YEARS = [1991, 1996, 2001, 2008, 2014, 2018, 2024, 2026];
+const FEB = 1995.9;   // 15 February 1996 (6th Sangsad); 1996 means the June election (7th)
+const YEARS = [1991, FEB, 1996, 2001, 2008, 2014, 2018, 2024, 2026];
+const YL = y => y === FEB ? 'Feb 1996' : y === 1996 ? 'Jun 1996' : String(y);   // label
+const YH = y => y === FEB ? 'feb1996' : String(y);   // in links
+const YP = v => v === 'feb1996' ? FEB : +v;
 const NEWB = y => y >= 2008;   // 2008 delimitation (later elections are drawn on the same map)
 const NEWY = YEARS.filter(NEWB);
-const PARTIAL = y => y >= 2014;   // sources give only winners' / leading candidates' votes
-const PREV = y => y === 2008 || y === 1991 ? null : YEARS[YEARS.indexOf(y) - 1];
+const PARTIAL = y => y >= 2014 || y === FEB;   // sources give only winners' / leading candidates' votes
+const PREV = y => y === 2008 || y === 1991 ? null : y === FEB || y === 1996 ? 1991 : YEARS[YEARS.indexOf(y) - 1];
 const POLL = { 1991:'1991-02-27', 1996:'1996-06-12', 2001:'2001-10-01', 2008:'2008-12-29', 2014:'2014-01-05', 2018:'2018-12-30', 2024:'2024-01-07', 2026:'2026-02-12' };
 const AFF_YEARS = [2026, 2024, 2018, 2014];
 const BACKSLIDE = new Set([2014, 2018, 2024]);
 const BS_TIP = 'Held during a period of democratic backsliding: see About.';
 const bsTag = () => el('a', { class:'bs-tag', href:'#about', title:BS_TIP, onclick:e => { e.stopPropagation(); e.preventDefault(); location.hash = '#about'; setTimeout(() => { const t = document.getElementById('s-backsliding'); if (t) t.scrollIntoView({ behavior:'smooth', block:'start' }); }, 60); } }, 'Democratic backsliding');
-const SRC = y => y === 2026 ? 'The Daily Star' : 'votebd.org (Shujan)';
-const OLD = [1991, 1996, 2001];   // same 300 boundaries (1984/1995 delimitation)
+const SRC = y => y === 2026 ? 'The Daily Star' : y === FEB ? 'the Parliament\'s list of members' : 'votebd.org (Shujan)';
+const OLD = [1991, FEB, 1996, 2001];
+const OLD3 = [1991, 1996, 2001];   // same 300 boundaries (1984/1995 delimitation)
 const era = y => y >= 2008 ? 'b' : 'a';
 const P = {
   BNP:['BNP','#1f4e9c'], AL:['Awami League','#1b7f3b'], JP:['Jatiya Party (Ershad)','#d4a017'], JI:['Jamaat-e-Islami','#8a9a2b'],
@@ -91,7 +96,9 @@ function drawMap() {
   const g = geoFor(S.year);
   proj = (g.grid ? d3.geoIdentity() : d3.geoMercator()).fitSize([W, H], g);
   path = d3.geoPath(proj);
-  $('#map-note').textContent = S.year === 2026
+  $('#map-note').textContent = S.year === FEB
+    ? 'The February 1996 election was boycotted by all the major opposition parties. Only the winners are known, from the Parliament\'s list of members of the 6th Sangsad; no candidate lists or vote counts were published. 18 seats (hatched) were left vacant. Boundaries are those of 1991–2001.'
+    : S.year === 2026
     ? 'Results as published by The Daily Star. It gives votes only for the leading candidates, so vote shares and margins are not shown. Seats are drawn on the 2008 boundary map; a few constituencies were redrawn between 2013 and 2025, so some edges are approximate.'
     : PARTIAL(S.year)
     ? 'This election was held during a period of democratic backsliding (see About). Results from votebd.org (Shujan), which gives the winner of each seat' + (S.year === 2014 ? ' but no vote counts' : ' and the winner\'s votes only') + ', so vote shares and margins are not shown. Seats are drawn on the 2008 boundary map; a few constituencies were redrawn in 2013 and 2023, so some edges are approximate.'
@@ -152,15 +159,15 @@ function colorMap() {
     .style('fill', f => fillFor(f.properties.s) || 'url(#hatch)')
     .classed('sel', f => f.properties.s === S.seat)
     .filter(f => f.properties.s === S.seat).raise();
-  $('#map-title').replaceChildren('Seats by ' + ({ winner:'winning party', flip:'change since the previous election', share:"winner's vote share", margin:'winning margin', party:pl(S.party) + ' vote share' })[S.mode] + ', ' + S.year, ...(BACKSLIDE.has(S.year) ? [' ', bsTag()] : []));
+  $('#map-title').replaceChildren('Seats by ' + ({ winner:'winning party', flip:'change since the previous election', share:"winner's vote share", margin:'winning margin', party:pl(S.party) + ' vote share' })[S.mode] + ', ' + YL(S.year), ...(BACKSLIDE.has(S.year) ? [' ', bsTag()] : []));
   legend();
 }
 function tipLines(no) {
   const r = X.res.get(S.year + '|' + no);
   const out = [el('b', {}, X.seatName(no, S.year) + ' (' + no + ')')];
   if (!r) return out;
-  if (r.nowin) { out.push(el('div', {}, S.year + ': no result declared')); return out; }
-  out.push(el('div', {}, S.year + ': ' + r.w.name));
+  if (r.nowin) { out.push(el('div', {}, YL(S.year) + ': no result declared')); return out; }
+  out.push(el('div', {}, YL(S.year) + ': ' + r.w.name));
   out.push(el('div', {}, pl(r.w.key) + (r.share != null ? ' · ' + f1(r.share) + '% · margin ' + f1(r.margin) + ' pts' : r.lead != null ? ' · won by ' + fmt(r.lead) + ' votes' : '')));
   if (S.mode === 'party') { const c = r.list.find(x => x.key === S.party); out.push(el('div', {}, pl(S.party) + ': ' + (c ? (c.pct != null ? f1(c.pct) + '%' : 'votes not legible') : 'no candidate'))); }
   return out;
@@ -173,10 +180,11 @@ function legend() {
     const c = d3.rollups(yr.filter(([, r]) => !r.nowin), v => v.length, ([, r]) => r.w.key).sort((a, b) => b[1] - a[1]);
     c.forEach(([k, n]) => add(pc(k), pl(k) + ' ' + n));
     const nw = yr.filter(([, r]) => r.nowin).length; if (nw) add(null, 'No result declared ' + nw, 'hatch');
-    if (S.mode === 'flip') add('var(--line)', S.year === 1991 ? '1991 is the first election shown' : S.year === 2008 ? 'Boundaries were redrawn in 2008, so seats can\'t be compared with 2001' : PREV(S.year) ? 'Kept by the same party as in ' + PREV(S.year) : 'Kept by the same party');
+    if (S.mode === 'flip') add('var(--line)', S.year === 1991 ? '1991 is the first election shown' : S.year === 2008 ? 'Boundaries were redrawn in 2008, so seats can\'t be compared with 2001' : PREV(S.year) ? 'Kept by the same party as in ' + YL(PREV(S.year)) : 'Kept by the same party');
     return;
   }
-  if (PARTIAL(S.year)) { add(null, 'Not available for ' + S.year + ': ' + SRC(S.year) + ' does not publish every candidate\'s votes', 'hatch'); return; }
+  if (S.year === FEB && (S.mode === 'winner' || S.mode === 'flip')) add('var(--line)', 'Vacant: no election held (18 seats)');
+  if (PARTIAL(S.year)) { add(null, 'Not available for ' + YL(S.year) + ': ' + SRC(S.year) + ' does not publish every candidate\'s votes', 'hatch'); return; }
   const ramp = (a, b, lo, hi) => { const r = el('span', { class:'ramp' }); for (let k = 0; k <= 6; k++) r.append(el('i', { style:'background:' + d3.interpolateRgb(a, b)(k / 6) })); L.append(el('span', {}, lo, r, hi)); };
   if (S.mode === 'share') ramp('#e3eaf5', '#1b3566', '25% or less', '75% or more');
   if (S.mode === 'margin') ramp('#f4eee4', '#7a4b0c', '0 points', '50 points or more');
@@ -196,7 +204,7 @@ function resultTable(rows, cols, onRow) {
       if (f === 'party') tr.append(el('td', {}, el('i', { class:'sw', style:'background:' + pc(r.key) }), r.party));
       if (f === 'votes') tr.append(el('td', { class:'n', title:r.flagged ? 'This seat\'s 1991 figures are not fully legible in the scanned report' : null }, r.votes == null ? '—' : fmt(r.votes) + (r.flagged ? '*' : '')));
       if (f === 'pct') tr.append(el('td', { class:'n' }, r.pct == null ? '—' : f1(r.pct) + '%'));
-      if (f === 'year') tr.append(el('td', {}, String(r.year)));
+      if (f === 'year') tr.append(el('td', {}, YL(r.year)));
       if (f === 'seat') tr.append(el('td', {}, el('button', { class:'lnk', onclick:() => goSeat(r.seat, r.year) }, X.seatName(r.seat, r.year))));
     }
     tb.append(tr);
@@ -230,20 +238,21 @@ function areaBlock(no, y) {
 function seatPanel() {
   const box = $('#seat-panel'); box.replaceChildren();
   if (S.seat == null) {
-    box.append(el('h2', { class:'card-title' }, 'Click a constituency'), el('p', { class:'empty' }, NEWB(S.year) ? 'Its results from 2008 to 2026 appear here. Click any candidate to see their whole record, including earlier elections.' : 'Its results in 1991, 1996 and 2001 appear here. Click any candidate to see their whole record.'));
+    box.append(el('h2', { class:'card-title' }, 'Click a constituency'), el('p', { class:'empty' }, NEWB(S.year) ? 'Its results from 2008 to 2026 appear here. Click any candidate to see their whole record, including earlier elections.' : 'Its results in 1991, February and June 1996, and 2001 appear here. Click any candidate to see their whole record.'));
     return;
   }
   box.append(el('h2', { class:'card-title' }, X.seatName(S.seat, S.year)), el('p', { class:'fine' }, 'Constituency ' + S.seat + ' · ' + X.seatDist(S.seat, S.year) + ' district' + (S.year >= 2008 ? ' · 2008 boundaries' : '')));
   box.append(areaBlock(S.seat, S.year));
   for (const y of NEWB(S.year) ? [S.year, ...NEWY.filter(y => y !== S.year).reverse()] : [S.year, ...OLD.filter(y => y !== S.year)]) {
-    const r = X.res.get(y + '|' + S.seat); if (!r) continue;
-    if (r.nowin) { box.append(el('h3', {}, y + ' · ' + r.list.length + ' candidates · no result declared'), el('p', { class:'fine' }, 'Polling was cancelled or the result is withheld by court order.')); }
-    else box.append(el('h3', {}, y + ' · ' + r.list.length + ' candidates' + (r.margin != null ? ' · margin ' + f1(r.margin) + ' pts' : r.lead != null ? ' · won by ' + fmt(r.lead) + ' votes' : '')));
+    const r = X.res.get(y + '|' + S.seat);
+    if (!r) { if (y === FEB) box.append(el('h3', {}, 'Feb 1996 · seat left vacant'), el('p', { class:'fine' }, 'No election was held in this seat in February 1996.')); continue; }
+    if (r.nowin) { box.append(el('h3', {}, YL(y) + ' · ' + r.list.length + ' candidates · no result declared'), el('p', { class:'fine' }, 'Polling was cancelled or the result is withheld by court order.')); }
+    else box.append(el('h3', {}, YL(y) + ' · ' + (y === FEB ? 'winner only' : r.list.length + ' candidates') + (r.margin != null ? ' · margin ' + f1(r.margin) + ' pts' : r.lead != null ? ' · won by ' + fmt(r.lead) + ' votes' : '')));
     const si = D.si && D.si[y + '|' + S.seat]; if (si && si[0]) box.append(el('p', { class:'fine' }, fmt(si[0]) + ' registered voters' + (si[1] ? ' · ' + fmt(si[1]) + ' votes cast (' + f1(si[1] / si[0] * 100) + '% turnout)' : '')));
     const rows = y === S.year ? r.list : r.list.slice(0, 3);
     box.append(resultTable(rows, [['Candidate', 'name'], ['Party', 'party'], ['Votes', 'votes', 1], ['%', 'pct', 1]], row => { S.person = row.pid; personPanel('#person-panel'); }));
-    if (rows.length < r.list.length) box.append(el('p', { class:'fine' }, el('button', { class:'lnk', onclick:() => setYear(y) }, 'Show all ' + r.list.length + ' candidates for ' + y)));
-    if (r.partial && y === S.year) box.append(el('p', { class:'fine' }, y === 2026 ? 'Results as published by The Daily Star, which gives votes only for the leading candidates (— = not published).' : y === 2014 ? 'From votebd.org (Shujan), which gives no vote counts for 2014. Many seats were won unopposed.' : 'From votebd.org (Shujan), which gives the winner\'s votes only (— = not published).'));
+    if (rows.length < r.list.length) box.append(el('p', { class:'fine' }, el('button', { class:'lnk', onclick:() => setYear(y) }, 'Show all ' + r.list.length + ' candidates for ' + YL(y))));
+    if (r.partial && y === S.year) box.append(el('p', { class:'fine' }, y === FEB ? 'Boycotted by the opposition. Only the winner is known (Parliament\'s list of members); no candidate list or vote counts were published.' : y === 2026 ? 'Results as published by The Daily Star, which gives votes only for the leading candidates (— = not published).' : y === 2014 ? 'From votebd.org (Shujan), which gives no vote counts for 2014. Many seats were won unopposed.' : 'From votebd.org (Shujan), which gives the winner\'s votes only (— = not published).'));
     if (r.list.some(x => x.flagged)) box.append(el('p', { class:'fine' }, r.list.some(x => x.votes == null) ? 'The 1991 report\'s scan cuts off these vote counts; only the winner is known.' : '* Some digits in the 1991 report are hard to read; votes here differ slightly from the printed total.'));
   }
 }
@@ -260,10 +269,10 @@ function personPanel(sel) {
     el('div', { class:'fact' }, el('b', {}, String(byYear.length)), el('span', {}, 'of ' + YEARS.length + ' elections')),
     el('div', { class:'fact' }, el('b', {}, String(p.rs.length)), el('span', {}, p.rs.length === 1 ? 'seat contested' : 'seats contested')),
     el('div', { class:'fact' }, el('b', {}, String(p.won)), el('span', {}, p.won === 1 ? 'seat won' : 'seats won'))));
-  box.append(el('p', { class:'fine' }, byYear.map(([y, v]) => y + ': ' + Array.from(new Set(v.map(r => pl(r.key)))).join(' / ')).join(' · '), p.switched ? el('span', { class:'pill sw' }, 'changed party') : null));
+  box.append(el('p', { class:'fine' }, byYear.map(([y, v]) => YL(y) + ': ' + Array.from(new Set(v.map(r => pl(r.key)))).join(' / ')).join(' · '), p.switched ? el('span', { class:'pill sw' }, 'changed party') : null));
   box.append(resultTable(p.rs, [['Year', 'year'], ['Constituency', 'seat'], ['Party', 'party'], ['Votes', 'votes', 1], ['%', 'pct', 1]], () => {}));
   const affs = p.rs.filter(r => AFF.has(r.i)).sort((a, b) => b.year - a.year);
-  if (affs.length) box.append(el('div', { class:'p26' }, el('span', { class:'kicker' }, 'Affidavits'), el('div', { class:'aff-chips' }, ...affs.map(r => { const a = affRow(r); return el('button', { class:'chip', onclick:() => showAff(a) }, el('span', { class:'i-btn' }, 'i'), ' ' + r.year + ' · ' + a.seatName); })), el('span', { class:'fine' }, 'Income, assets, debts and court cases as declared when nominated.')));
+  if (affs.length) box.append(el('div', { class:'p26' }, el('span', { class:'kicker' }, 'Affidavits'), el('div', { class:'aff-chips' }, ...affs.map(r => { const a = affRow(r); return el('button', { class:'chip', onclick:() => showAff(a) }, el('span', { class:'i-btn' }, 'i'), ' ' + YL(r.year) + ' · ' + a.seatName); })), el('span', { class:'fine' }, 'Income, assets, debts and court cases as declared when nominated.')));
   const spell = Array.from(new Set(p.rs.map(r => r.name)));
   if (spell.length > 1) box.append(el('p', { class:'fine' }, 'Spelled in the reports as: ' + spell.join(' · ')));
 }
@@ -271,8 +280,8 @@ function setYear(y) {
   if (era(y) !== era(S.year)) S.seat = null;
   const redraw = era(y) !== era(S.year) && !$('#page-map').hidden;
   S.year = y;
-  if (redraw) { drawMap(); seatPanel(); document.querySelectorAll('[data-year]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.year === y ? 'true' : 'false')); return; }
-  document.querySelectorAll('[data-year]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.year === y ? 'true' : 'false'));
+  if (redraw) { drawMap(); seatPanel(); document.querySelectorAll('[data-year]').forEach(b => b.setAttribute('aria-pressed', YP(b.dataset.year) === y ? 'true' : 'false')); return; }
+  document.querySelectorAll('[data-year]').forEach(b => b.setAttribute('aria-pressed', YP(b.dataset.year) === y ? 'true' : 'false'));
   colorMap(); seatPanel();
 }
 function goSeat(no, y) {
@@ -284,8 +293,8 @@ function goSeat(no, y) {
 
 // ---------------- PARTIES ----------------
 function partyPage() {
-  const top = YEARS.map(y => X.summary.filter(r => r.year === y).sort((a, b) => b.seats - a.seats)[0]);
-  $('#party-lede').replaceChildren('Power changed hands at every election: ', ...top.flatMap((r, k) => [el('b', {}, pl(r.key)), ' won ' + r.seats + ' seats in ' + r.year + (k < top.length - 1 ? ', ' : '.')]));
+  const top = YEARS.filter(y => y !== FEB).map(y => X.summary.filter(r => r.year === y).sort((a, b) => b.seats - a.seats)[0]);
+  $('#party-lede').replaceChildren('Power changed hands at every election: ', ...top.flatMap((r, k) => [el('b', {}, pl(r.key)), ' won ' + r.seats + ' seats in ' + YL(r.year) + (k < top.length - 1 ? ', ' : '.')]));
   seatsChart(); shareChart(); partyProfile(); flow('#flow1', 1991, 1996); flow('#flow2', 1996, 2001); flow('#flow3', 2008, 2026);
 }
 function seatsChart() {
@@ -295,7 +304,7 @@ function seatsChart() {
   keys.sort((a, b) => tot(b) - tot(a));
   const W = Math.max(320, box.clientWidth), rh = 13, gap = 12, ml = 140, mr = 70, NY = YEARS.length, H = keys.length * (rh * NY + gap) + 4;
   const x = d3.scaleLinear().domain([0, d3.max(X.summary, r => r.seats)]).range([ml, W - mr]);
-  const svg = d3.select(box).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', 'Seats won by each party, ' + YEARS.join(', '));
+  const svg = d3.select(box).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', 'Seats won by each party, ' + YEARS.map(YL).join(', '));
   keys.forEach((k, j) => {
     const y0 = j * (rh * NY + gap);
     svg.append('text').attr('x', 0).attr('y', y0 + rh * NY / 2 + 4).text(pl(k).length > 20 ? pl(k).slice(0, 19) + '…' : pl(k)).style('fill', 'var(--ink)');
@@ -332,13 +341,13 @@ function partyProfile() {
   const rows = YEARS.map(y => X.summary.find(r => r.year === y && r.key === k)).filter(Boolean);
   const t = el('table', { class:'tbl' },
     el('thead', {}, el('tr', {}, el('th', {}, 'Election'), el('th', { class:'n' }, 'Seats won'), el('th', { class:'n' }, 'Candidates'), el('th', { class:'n' }, 'Votes'), el('th', { class:'n' }, 'Share of national vote'), el('th', { class:'n' }, 'Win rate'))),
-    el('tbody', {}, ...rows.map(r => el('tr', {}, el('td', {}, String(r.year)), el('td', { class:'n' }, String(r.seats)), el('td', { class:'n' }, String(r.cands)), el('td', { class:'n' }, r.votes == null ? '—' : fmt(r.votes)), el('td', { class:'n' }, r.share == null ? '—' : f1(r.share) + '%'), el('td', { class:'n' }, f1(r.seats / r.cands * 100) + '%')))));
+    el('tbody', {}, ...rows.map(r => el('tr', {}, el('td', {}, YL(r.year)), el('td', { class:'n' }, String(r.seats)), el('td', { class:'n' }, String(r.cands)), el('td', { class:'n' }, r.votes == null ? '—' : fmt(r.votes)), el('td', { class:'n' }, r.share == null ? '—' : f1(r.share) + '%'), el('td', { class:'n' }, f1(r.seats / r.cands * 100) + '%')))));
   box.append(el('div', { class:'scroll' }, t));
   if (k === 'JP') box.append(el('p', { class:'fine' }, 'In 2001 Jatiya Party (Ershad) contested as the Islami Jatiya Oikya Front; in 2008 it ran in the Awami League-led grand alliance. Jatiya Party (Manju) and the Bangladesh Jatiya Party (BJP, Naziur–Firoz and later Partha) are shown separately.'));
-  if (rows.some(r => PARTIAL(r.year))) box.append(el('p', { class:'fine' }, 'Votes for 2014–2026 are not complete (the sources publish only winners\' or leading candidates\' votes), so vote totals and shares are left out for those years.'));
+  if (rows.some(r => PARTIAL(r.year))) box.append(el('p', { class:'fine' }, 'Votes for February 1996 and 2014–2026 are not complete (the sources publish only winners\' or leading candidates\' votes), so vote totals and shares are left out for those years.'));
   if (k === 'BJPNF') box.append(el('p', { class:'fine' }, 'The Jatiya Party (Naziur–Firoz) faction of 2001 is shown together with the Bangladesh Jatiya Party (BJP) that contested 2008.'));
   const won = y => new Set(Array.from(X.res).filter(([key, r]) => +key.split('|')[0] === y && r.w.key === k).map(([key]) => +key.split('|')[1]));
-  const w = OLD.map(won);
+  const w = OLD3.map(won);
   const all3 = Array.from(w[0]).filter(s => w[1].has(s) && w[2].has(s)).sort((a, b) => a - b);
   box.append(el('h3', {}, 'Won in all three elections of 1991–2001: ' + all3.length + (all3.length === 1 ? ' seat' : ' seats')));
   const p = el('p', { class:'fine' });
@@ -381,7 +390,7 @@ function candidatesPage() {
   let list = X.people.filter(p =>
     (!q || p.name.toLowerCase().includes(q) || p.rs.some(r => r.name.toLowerCase().includes(q))) &&
     (!party || p.keys.has(party)) &&
-    (!yr || (yr === 'all4' ? [...OLD, 2008].every(y => p.years.has(y)) : yr === 'six' ? p.years.size >= 6 : yr === 'all3' ? OLD.every(y => p.years.has(y)) : p.years.has(+yr))) &&
+    (!yr || (yr === 'all4' ? [...OLD3, 2008].every(y => p.years.has(y)) : yr === 'six' ? p.years.size >= 6 : yr === 'all3' ? OLD3.every(y => p.years.has(y)) : p.years.has(YP(yr)))) &&
     (!f || (f === 'won' ? p.won > 0 : f === 'switch' ? p.switched : p.multi)));
   if (!q) list = list.slice().sort((a, b) => b.won - a.won || b.rs.length - a.rs.length || a.name.localeCompare(b.name));
   $('#c-count').textContent = fmt(list.length) + (list.length === 1 ? ' person' : ' people') + (q || party || yr || f ? ' match' : '') + '.';
@@ -393,7 +402,7 @@ function candidatesPage() {
   for (const p of slice) {
     tb.append(el('tr', { class:'click' + (p.pid === S.person ? ' on' : ''), onclick:() => { S.person = p.pid; personPanel('#person-panel-2'); candidatesPage(); } },
       el('td', {}, p.name, p.switched ? el('span', { class:'pill sw' }, 'switched') : null),
-      el('td', {}, Array.from(p.years).join(', ')),
+      el('td', {}, Array.from(p.years).map(YL).join(', ')),
       el('td', {}, ...Array.from(p.keys).map(k => el('span', { style:'white-space:nowrap;margin-right:8px' }, el('i', { class:'sw', style:'background:' + pc(k) }), pl(k).split(' (')[0]))),
       el('td', { class:'n' }, p.won ? String(p.won) : '–')));
   }
@@ -449,7 +458,7 @@ function showAff(r) {
     el('div', { class:'scroll' }, el('table', { class:'tbl aff-tbl' },
       el('thead', {}, el('tr', {}, el('th', {}, ''), el('th', { class:'n' }, 'Self'), el('th', { class:'n' }, 'Spouse'), el('th', { class:'n' }, 'Dependents'), el('th', { class:'n' }, 'Total'))),
       el('tbody', {}, ...trs))),
-    oth.length ? el('div', { class:'aff-prev' }, el('b', {}, 'Also stood in: '), oth.join(', ') + ' · ' + Array.from(p.keys).map(pl).join(' / ') + (p.won ? ' · won ' + p.won + (p.won === 1 ? ' seat' : ' seats') : ''), ' ',
+    oth.length ? el('div', { class:'aff-prev' }, el('b', {}, 'Also ran in: '), oth.map(YL).join(', ') + ' · ' + Array.from(p.keys).map(pl).join(' / ') + (p.won ? ' · won ' + p.won + (p.won === 1 ? ' seat' : ' seats') : ''), ' ',
       el('button', { class:'lnk', onclick:() => { $('#aff').close(); openRecord26(r.pid); } }, 'See full record')) : null,
     el('p', { class:'fine' }, vb ? 'As declared in the nomination affidavit, as compiled by Shujan (Citizens for Good Governance) on votebd.org. Figures are shown as declared and have not been checked.' : 'As declared in the nomination affidavit, from Tabassum & Khan (2026), Mendeley Data, doi:10.17632/kt6rndj2xs.1. Figures are shown as declared and have not been checked.')].filter(Boolean));
   $('#aff').showModal();
@@ -467,14 +476,14 @@ function y26SetYear(y) {
   y26Year = y; y26Page = 0; Y26 = { rows:yearRows(y) };
   document.querySelectorAll('[data-ayear]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.ayear === y ? 'true' : 'false'));
   const E = ELECTIONS.find(e => e.year === y);
-  $('#y26-kicker').replaceChildren(E.title + ' · ' + E.date, ...(BACKSLIDE.has(y) ? [' ', bsTag()] : [])); $('#y26-h1').textContent = y + ': who stood, who won';
+  $('#y26-kicker').replaceChildren(E.title + ' · ' + E.date, ...(BACKSLIDE.has(y) ? [' ', bsTag()] : [])); $('#y26-h1').textContent = y + ': who ran, who won';
   $('#y26-src').textContent = y === 2026 ? SRC_LINE[2026] : SRC_LINE.other;
   const dsel = $('#y26-dist'), dv = dsel.value; dsel.replaceChildren(new Option('All districts', ''), ...Array.from(new Set(Y26.rows.map(r => r.dist))).sort().map(d => new Option(d, d))); dsel.value = dv;
   const keys = Array.from(d3.rollup(Y26.rows, v => v.length, r => r.key)).sort((a, b) => b[1] - a[1]).map(d => d[0]);
   const psel = $('#y26-party'), pv = psel.value; psel.replaceChildren(new Option('Any party', ''), ...keys.map(k => new Option(pl(k) + ' (' + Y26.rows.filter(r => r.key === k).length + ')', k))); psel.value = keys.includes(pv) ? pv : '';
   const fo = $('#y26-show').options[3]; fo.hidden = fo.disabled = !Y26.rows.some(r => r.g); if (fo.disabled && $('#y26-show').value === 'f') $('#y26-show').value = '';
   const linked = Y26.rows.filter(r => others(r).length).length, women = Y26.rows.filter(r => r.g === 'Female').length, withAff = Y26.rows.filter(r => !r.noaff).length;
-  $('#y26-lede').replaceChildren(...[el('b', {}, fmt(Y26.rows.length)), ' candidates across all 300 constituencies, with each seat\'s winner and what ', el('b', {}, fmt(withAff)), ' of them declared in their nomination affidavit. ', el('b', {}, fmt(linked)), ' also stood in another election between 1991 and 2026' + (women ? ', and ' : '.'), women ? el('b', {}, String(women)) : null, women ? ' are women.' : null].filter(Boolean));
+  $('#y26-lede').replaceChildren(...[el('b', {}, fmt(Y26.rows.length)), ' candidates across all 300 constituencies, with each seat\'s winner and what ', el('b', {}, fmt(withAff)), ' of them declared in their nomination affidavit. ', el('b', {}, fmt(linked)), ' also ran in another election between 1991 and 2026' + (women ? ', and ' : '.'), women ? el('b', {}, String(women)) : null, women ? ' are women.' : null].filter(Boolean));
   y26Render();
 }
 function y26Init() {
@@ -500,7 +509,7 @@ function y26Render() {
         el('span', { class:'c26-bar', style:'background:' + pc(r.key) }),
         el('div', { class:'c26-main' }, el('div', { class:'c26-name' }, el('span', {}, r.name), iBtn(r), r.won ? el('span', { class:'pill won' }, 'won') : null), el('div', { class:'c26-party' }, r.partyLabel)),
         el('div', { class:'c26-votes' }, r.votes != null ? fmt(r.votes) : '—'),
-        oth.length ? el('button', { class:'pill prev', title:'Also stood in ' + oth.join(', '), onclick:() => openRecord26(r.pid) }, 'Also ' + oth.join(', ')) : null));
+        oth.length ? el('button', { class:'pill prev', title:'Also ran in ' + oth.map(YL).join(', '), onclick:() => openRecord26(r.pid) }, 'Also ' + oth.map(YL).join(', ')) : null));
     }
     card.append(ul); box.append(card);
   }
@@ -515,12 +524,13 @@ function y26Render() {
 // ---------------- HOME ----------------
 const ELECTIONS = [
   { year:1991, title:'5th Jatiya Sangsad', date:'27 February 1991', note:'First election under a neutral caretaker government after the fall of Ershad.' },
-  { year:1996, title:'7th Jatiya Sangsad', date:'12 June 1996', note:'Held after the February 1996 election was annulled; first under the constitutional caretaker system.' },
+  { year:FEB, title:'6th Jatiya Sangsad', date:'15 February 1996', note:'Held under the BNP government and boycotted by all the major opposition parties; the BNP took every seat that was filled, 18 were left vacant, and the parliament sat for less than two weeks. Winners only.' },
+  { year:1996, title:'7th Jatiya Sangsad', date:'12 June 1996', note:'Held after the short-lived 6th parliament was dissolved; first election under the constitutional caretaker system.' },
   { year:2001, title:'8th Jatiya Sangsad', date:'1 October 2001', note:'BNP-led four-party alliance won a two-thirds majority.' },
   { year:2008, title:'9th Jatiya Sangsad', date:'29 December 2008', note:'Held after two years of emergency rule, on newly redrawn constituencies; the Awami League-led grand alliance won a landslide.' },
   { year:2014, title:'10th Jatiya Sangsad', date:'5 January 2014', note:'First election after the Fifteenth Amendment (2011) abolished the caretaker system; boycotted by the BNP-led alliance; 153 of the 300 seats were won unopposed. Results from votebd.org.' },
   { year:2018, title:'11th Jatiya Sangsad', date:'30 December 2018', note:'The BNP took part in an alliance; the Awami League-led alliance won almost every seat amid widespread reports of irregularities. Results from votebd.org.' },
-  { year:2024, title:'12th Jatiya Sangsad', date:'7 January 2024', note:'Boycotted by the BNP; many Awami League figures stood as independents. Results from votebd.org.' },
+  { year:2024, title:'12th Jatiya Sangsad', date:'7 January 2024', note:'Boycotted by the BNP; many Awami League figures ran as independents. Results from votebd.org.' },
   { year:2026, title:'13th Jatiya Sangsad', date:'12 February 2026', note:'First election after the 2024 uprising, held alongside a referendum; the BNP won a two-thirds majority. Results as published by The Daily Star.' },
 ];
 function hemicycle(svgEl, sm) {
@@ -544,20 +554,20 @@ function homePage() {
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('class', 'hemi'); svg.setAttribute('role', 'img');
     svg.setAttribute('aria-label', 'Seats won: ' + won.map(r => pl(r.key) + ' ' + r.seats).join(', '));
     hemicycle(svg, sm);
-    box.append(el('a', { class:'tl-item' + (BACKSLIDE.has(e.year) ? ' bs' : ''), href:'#map/' + e.year },
+    box.append(el('a', { class:'tl-item' + (BACKSLIDE.has(e.year) ? ' bs' : '') + (e.year === FEB ? ' feb' : ''), href:'#map/' + YH(e.year) },
       el('span', { class:'tl-dot' }),
-      el('div', { class:'tl-when' }, el('span', { class:'tl-year' }, String(e.year)), el('span', { class:'tl-date' }, e.date)),
+      el('div', { class:'tl-when' }, el('span', { class:'tl-year' }, e.year === FEB ? 'Feb 1996' : e.year === 1996 ? 'Jun 1996' : String(e.year)), el('span', { class:'tl-date' }, e.date)),
       el('b', { class:'tl-title' }, e.title),
       BACKSLIDE.has(e.year) ? el('div', {}, bsTag()) : null,
       svg,
       el('div', { class:'tl-winner' }, el('i', { class:'sw', style:'background:' + pc(sm[0].key) }), el('b', {}, pl(sm[0].key)), ' ' + sm[0].seats + ' seats'),
       el('div', { class:'tl-parties' }, ...won.slice(1, 4).map(r => el('span', {}, el('i', { class:'sw', style:'background:' + pc(r.key) }), pl(r.key).split(' (')[0] + ' ' + r.seats))),
       el('p', { class:'tl-note' }, e.note),
-      el('div', { class:'tl-foot' }, el('span', {}, el('b', {}, fmt(cands)), ' candidates'), el('span', { class:'tl-go' }, 'Open map →'))));
+      el('div', { class:'tl-foot' }, e.year === FEB ? el('span', {}, 'Winners only') : el('span', {}, el('b', {}, fmt(cands)), ' candidates'), el('span', { class:'tl-go' }, 'Open map →'))));
   }
   // stats band
   const people = X.people.length, cand = X.rows.length, multi = X.people.filter(p => p.years.size > 1).length, sw = X.people.filter(p => p.switched).length;
-  $('#home-stats').replaceChildren(...[[String(YEARS.length), 'national elections'], ['300', 'constituencies'], [fmt(people), 'candidates'], [fmt(cand), 'results'], [fmt(multi), 'stood more than once'], [fmt(sw), 'changed party']]
+  $('#home-stats').replaceChildren(...[[String(YEARS.length), 'national elections'], ['300', 'constituencies'], [fmt(people), 'candidates'], [fmt(cand), 'results'], [fmt(multi), 'ran more than once'], [fmt(sw), 'changed party']]
     .map(([n, l]) => el('div', { class:'stat' }, el('b', {}, n), el('span', {}, l))));
   // hero map + floating chips
   const hy = 2026, hg = D.geo08;
@@ -571,7 +581,7 @@ function homePage() {
   const top = X.summary.filter(r => r.year === hy).sort((a, b) => b.seats - a.seats);
   $('#hero-chip-1').replaceChildren(el('span', { class:'fc-k' }, hy + ' result'), ...top.slice(0, 3).map(r => el('div', { class:'fc-row' }, el('i', { class:'sw', style:'background:' + pc(r.key) }), pl(r.key).split(' (')[0], el('b', {}, String(r.seats)))));
   const mps = X.rows.filter(r => r.year === 2026 && r.won), fresh = mps.filter(r => { const p = X.peopleById.get(r.pid); return p && !Array.from(p.years).some(y => y < 2026); }).length;
-  $('#hero-chip-2').replaceChildren(el('span', { class:'fc-k' }, 'New faces in 2026'), el('div', { class:'fc-big' }, fresh + ' of ' + mps.length), el('span', { class:'fc-sub' }, 'winners who never stood in 1991–2024'));
+  $('#hero-chip-2').replaceChildren(el('span', { class:'fc-k' }, 'New faces in 2026'), el('div', { class:'fc-big' }, fresh + ' of ' + mps.length), el('span', { class:'fc-sub' }, 'winners who never ran in 1991–2024'));
   // sparkline of the two big parties' seats
   const sp = d3.select('#bento-spark'), W = 260, H = 90, x = d3.scalePoint().domain(YEARS).range([8, W - 8]), y = d3.scaleLinear().domain([0, 240]).range([H - 8, 8]);
   sp.attr('viewBox', `0 0 ${W} ${H}`).selectAll('*').remove();
@@ -592,10 +602,10 @@ function route() {
   document.querySelectorAll('[data-nav]').forEach(a => a.dataset.nav === p ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   window.scrollTo(0, 0);
   if (!X) return;                       // data still loading (or failed): the page shows its own message
-  if (p === 'map' && raw[1] && YEARS.includes(+raw[1])) {
-    if (era(+raw[1]) !== era(S.year)) S.seat = null;
-    S.year = +raw[1];
-    document.querySelectorAll('[data-year]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.year === S.year ? 'true' : 'false'));
+  if (p === 'map' && raw[1] && YEARS.includes(YP(raw[1]))) {
+    if (era(YP(raw[1])) !== era(S.year)) S.seat = null;
+    S.year = YP(raw[1]);
+    document.querySelectorAll('[data-year]').forEach(b => b.setAttribute('aria-pressed', YP(b.dataset.year) === S.year ? 'true' : 'false'));
   }
   try {
     if (p === 'home') homePage();
@@ -633,7 +643,7 @@ async function start() {
   catch (e) { console.error(e); return showError('Sorry, the results could not be loaded (' + e.message + ').'); }
 
   const top = YEARS.map(y => X.summary.filter(r => r.year === y).sort((a, b) => b.seats - a.seats)[0]);
-  $('#lede').replaceChildren(...top.flatMap((r, k) => [el('b', {}, pl(r.key)), ' won ' + r.seats + ' of 300 seats in ' + r.year + (k < top.length - 2 ? ', ' : k === top.length - 2 ? ' and ' : '. ')]), 'Click a constituency to see every candidate who stood there, then click a name for that person\'s full record.');
+  $('#lede').replaceChildren(...top.flatMap((r, k) => [el('b', {}, pl(r.key)), ' won ' + r.seats + ' of 300 seats in ' + YL(r.year) + (k < top.length - 2 ? ', ' : k === top.length - 2 ? ' and ' : '. ')]), 'Click a constituency to see every candidate who ran there, then click a name for that person\'s full record.');
   const opts = X.partyOrder.map(k => new Option(pl(k), k));
   $('#party').replaceChildren(...opts.map(o => o.cloneNode(true))); $('#party').value = S.party;
   $('#party2').replaceChildren(...opts.map(o => o.cloneNode(true))); $('#party2').value = S.party2;
@@ -641,9 +651,9 @@ async function start() {
   const dl = $('#find-list');
   for (let s = 1; s <= 300; s++) dl.append(new Option('Seat ' + s + ' (1991–2001): ' + X.seatName(s, 2001)));
   for (let s = 1; s <= 300; s++) dl.append(new Option('Seat ' + s + ' (2008–2026): ' + X.seatName(s, 2008)));
-  for (const p of X.people) dl.append(new Option(p.name + ' — ' + Array.from(p.years).join(', ') + ' #' + p.pid));
+  for (const p of X.people) dl.append(new Option(p.name + ' — ' + Array.from(p.years).map(YL).join(', ') + ' #' + p.pid));
 
-  document.querySelectorAll('[data-year]').forEach(b => b.addEventListener('click', () => setYear(+b.dataset.year)));
+  document.querySelectorAll('[data-year]').forEach(b => b.addEventListener('click', () => setYear(YP(b.dataset.year))));
   $('#mode').addEventListener('change', e => { S.mode = e.target.value; $('#party-ctl').hidden = S.mode !== 'party'; colorMap(); });
   $('#party').addEventListener('change', e => { S.party = e.target.value; colorMap(); });
   $('#party2').addEventListener('change', e => { S.party2 = e.target.value; partyProfile(); });
